@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <!-- Dos gotas que se superponen: dos productos que combinan -->
+  <rect width="40" height="40" rx="12" fill="#f7e6e7"/>
+  <circle cx="15.5" cy="20" r="9" fill="#c97b84"/>
+  <circle cx="24.5" cy="20" r="9" fill="#7d9a82"/>
+  <path d="M20 12.21 A9 9 0 0 1 20 27.79 A9 9 0 0 1 20 12.21 Z" fill="#fbefe9"/>
+</svg>

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOU para laboratorios · Informes de tendencias de skincare</title>
+<meta name="description" content="Informes por categoría con datos anónimos y agregados de SOU: activos más buscados, combinaciones más consultadas, conflictos más frecuentes y productos más escaneados por región.">
+<meta name="theme-color" content="#fff7f6">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<script>
+  // El tema se aplica antes de pintar, para que no parpadee. Por defecto, claro.
+  (() => { let t = null; try { t = localStorage.getItem('sou-tema'); } catch {} document.documentElement.setAttribute('data-tema', t || 'claro'); })();
+</script>
+<link rel="preload" href="fonts/DMSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&display=swap">
+<link rel="stylesheet" href="css/sou.css?v=73e168bc">
+<link rel="stylesheet" href="css/laboratorios.css?v=3ec316bf">
+</head>
+<body>
+<svg class="oculto" aria-hidden="true" focusable="false"><symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M4.929 4.929 19.07 19.071" /></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></symbol><symbol id="i-file-signature" viewBox="0 0 24 24"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" /> <path d="M14.487 7.858A1 1 0 0 1 14 7V2" /> <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" /> <path d="M8 18h1" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" /></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4" /> <path d="m18 2 4 4-4 4" /> <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /> <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /> <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></symbol><symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2" /> <path d="M5 2v2" /> <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" /> <path d="M8 15a6 6 0 0 0 12 0v-3" /> <circle cx="20" cy="10" r="2" /></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol></svg>
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="index.html"><img src="img/logo.png" alt="">SOU<small>skincare</small></a>
+    <nav aria-label="Páginas"><a href="index.html" data-nav="inicio">Inicio</a><a href="index.html#probala" data-nav="probala">Tu rutina</a><a href="index.html#planes" data-nav="planes">Planes</a><a href="index.html#por-que" data-nav="para-vos">Para ti</a><a href="laboratorios.html" data-nav="lab" aria-current="page">Para laboratorios</a></nav>
+    <button class="boton-redondo boton-tema" type="button" id="boton-tema" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro u oscuro"><svg class="icono luna" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icono sol" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    <button class="boton-redondo boton-menu" type="button" id="boton-menu" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu-movil"><svg class="icono" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <a class="boton boton-rosa" href="#contacto">Pedí el informe de muestra</a>
+  </div>
+</header>
+<nav class="menu-movil" id="menu-movil" aria-label="Páginas"><a href="index.html" data-nav="inicio">Inicio</a><a href="index.html#probala" data-nav="probala">Tu rutina</a><a href="index.html#planes" data-nav="planes">Planes</a><a href="index.html#por-que" data-nav="para-vos">Para ti</a><a href="laboratorios.html" data-nav="lab" aria-current="page">Para laboratorios</a><a class="boton boton-rosa" href="#contacto">Pedí el informe de muestra</a></nav>
+
+<main>
+  <!-- ============ Portada ============ -->
+  <section class="noche portada-noche">
+    <span class="resplandor" style="width:600px;height:600px;right:-4%;top:-20%;background:#a8473f"></span>
+    <span class="resplandor" style="width:420px;height:420px;left:-10%;bottom:-30%;background:#8e5646"></span>
+    <div class="burbujas" aria-hidden="true"><i style="left:8%;--t:10px;--d:13s;--r:-2s"></i><i style="left:16%;--t:6px;--d:10s;--r:-6s"></i><i style="left:27%;--t:14px;--d:16s;--r:-9s"></i><i style="left:38%;--t:7px;--d:11s;--r:-1s"></i><i style="left:49%;--t:11px;--d:14s;--r:-4s"></i><i style="left:57%;--t:5px;--d:9s;--r:-7s"></i><i style="left:64%;--t:16px;--d:18s;--r:-12s"></i><i style="left:71%;--t:8px;--d:12s;--r:-3s"></i><i style="left:79%;--t:12px;--d:15s;--r:-8s"></i><i style="left:86%;--t:6px;--d:10s;--r:-5s"></i><i style="left:93%;--t:9px;--d:13s;--r:-10s"></i><i style="left:33%;--t:5px;--d:8s;--r:-11s"></i></div>
+    <div class="contenedor">
+      <div class="revelar">
+        <span class="etiqueta"><svg class="icono" aria-hidden="true"><use href="#i-building-2"/></svg>SOU para laboratorios y marcas</span>
+        <h1>Lo que las consumidoras buscan y combinan, <em>mes a mes.</em></h1>
+        <p class="bajada">Informes con datos anónimos y agregados de la app: los activos más buscados, las combinaciones más consultadas, los conflictos más frecuentes y los productos más escaneados por región.</p>
+        <div class="acciones">
+          <a class="boton boton-claro" href="#contacto">Quiero el informe de muestra<svg class="icono icono-flecha" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="boton boton-fantasma" href="#incluye">Ver qué incluye</a>
+        </div>
+        <div class="datos-portada">
+          <span><svg class="icono" aria-hidden="true"><use href="#i-eye-off"/></svg>Sin datos personales</span>
+          <span><svg class="icono" aria-hidden="true"><use href="#i-calendar-days"/></svg>Informe en diez días hábiles</span>
+          <span><svg class="icono" aria-hidden="true"><use href="#i-scale"/></svg>No influye en las recomendaciones</span>
+        </div>
+      </div>
+      <div class="tablero-portada revelar" aria-hidden="true">
+        <div class="navegador">
+          <div class="barra-nav"><i></i><i></i><i></i><span>Looker Studio · Tendencias SOU · Laboratorio de ejemplo</span></div>
+          <div class="tablero">
+            <div class="tablero-cabeza">
+              <div><small>Informe mensual</small><b>Tendencias de skincare en Argentina</b></div>
+              <div class="filtros"><span><svg class="icono" aria-hidden="true"><use href="#i-calendar-days"/></svg>Último mes</span><span><svg class="icono" aria-hidden="true"><use href="#i-map-pin"/></svg>Todas las regiones</span></div>
+            </div>
+            <div class="kpis">
+              <div><small>Activo en alza</small><b>Niacinamida</b><span class="sube"><svg class="icono" aria-hidden="true"><use href="#i-trending-up"/></svg>+12% en búsquedas</span></div>
+              <div><small>Consulta n.º 1</small><b>Vitamina C + niacinamida</b><span class="estado ok"><svg class="icono" aria-hidden="true"><use href="#i-circle-check"/></svg>Compatible</span></div>
+              <div><small>Conflicto más común</small><b>Retinol + ácidos</b><span class="estado alt"><svg class="icono" aria-hidden="true"><use href="#i-arrow-left-right"/></svg>Alternar</span></div>
+            </div>
+            <div class="paneles">
+              <div class="panel">
+                <small>Activos más buscados · % de las búsquedas</small>
+                <ul class="mini-barras">
+                  <li><span>Niacinamida</span><i style="--v:100%"></i><b>18%</b></li>
+                  <li><span>Retinol</span><i style="--v:83%"></i><b>15%</b></li>
+                  <li><span>Ác. hialurónico</span><i style="--v:72%"></i><b>13%</b></li>
+                  <li><span>Vitamina C</span><i style="--v:67%"></i><b>12%</b></li>
+                  <li><span>Ác. salicílico</span><i style="--v:50%"></i><b>9%</b></li>
+                </ul>
+              </div>
+              <div class="panel">
+                <small>Escaneos por región</small>
+                <div class="regiones-mini">
+                  <span style="--v:92%"><i></i>AMBA</span>
+                  <span style="--v:48%"><i></i>Córdoba</span>
+                  <span style="--v:40%"><i></i>Rosario</span>
+                  <span style="--v:30%"><i></i>Mendoza</span>
+                </div>
+              </div>
+            </div>
+            <p class="ejemplo"><svg class="icono" aria-hidden="true"><use href="#i-info"/></svg>Datos de ejemplo</p>
+          </div>
+        </div>
+        <div class="vidrio-oscuro t1"><svg class="icono" aria-hidden="true"><use href="#i-shield-check"/></svg><div><b>100% anónimo</b>Datos agregados, nunca personales</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Qué incluye ============ -->
+  <section class="seccion clara" id="incluye">
+    <div class="contenedor">
+      <div class="encabezado-seccion centrado revelar">
+        <p class="sobretitulo">Qué incluye</p>
+        <h2>Cuatro datos clave, <em>en un informe por categoría</em></h2>
+        <p>Cada informe toma 90 días de lo que pasó en la app. Los números de estas tarjetas son de ejemplo, para mostrar cómo se ve.</p>
+      </div>
+      <div class="carrusel revelar" data-carrusel aria-roledescription="carrusel" aria-label="Los cuatro informes">
+        <div class="carrusel-pestanas" role="tablist" aria-label="Informe">
+          <button type="button" role="tab" id="pest-0" aria-controls="inf-0" aria-selected="true" data-ir="0"><svg class="icono" aria-hidden="true"><use href="#i-search"/></svg><span>Activos más buscados</span><i class="progreso" aria-hidden="true"></i></button>
+          <button type="button" role="tab" id="pest-1" aria-controls="inf-1" aria-selected="false" tabindex="-1" data-ir="1"><svg class="icono" aria-hidden="true"><use href="#i-shuffle"/></svg><span>Combinaciones</span><i class="progreso" aria-hidden="true"></i></button>
+          <button type="button" role="tab" id="pest-2" aria-controls="inf-2" aria-selected="false" tabindex="-1" data-ir="2"><svg class="icono" aria-hidden="true"><use href="#i-triangle-alert"/></svg><span>Conflictos</span><i class="progreso" aria-hidden="true"></i></button>
+          <button type="button" role="tab" id="pest-3" aria-controls="inf-3" aria-selected="false" tabindex="-1" data-ir="3"><svg class="icono" aria-hidden="true"><use href="#i-map-pin"/></svg><span>Por región</span><i class="progreso" aria-hidden="true"></i></button>
+        </div>
+        <div class="carrusel-ventana">
+          <div class="informes" data-pista>
+        <article class="informe activa" style="--i:0" role="tabpanel" id="inf-0" aria-labelledby="pest-0">
+          <div class="cabeza-informe"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-search"/></svg></span><div><h3>Activos más buscados</h3><p>Qué ingredientes buscan las usuarias y cuáles crecen de un mes a otro.</p></div></div>
+          <div class="grafico" id="g-activos"><div class="lienzo"></div></div>
+          <p class="ejemplo"><svg class="icono" aria-hidden="true"><use href="#i-info"/></svg>Ejemplo ilustrativo · % de las búsquedas del mes</p>
+        </article>
+        <article class="informe" style="--i:1" role="tabpanel" id="inf-1" aria-labelledby="pest-1">
+          <div class="cabeza-informe"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-shuffle"/></svg></span><div><h3>Combinaciones más consultadas</h3><p>Qué pares de productos se preguntan antes de comprar, y qué les respondió la app.</p></div></div>
+          <ol class="ranking">
+            <li><span class="pos">1</span><b>Vitamina C + niacinamida</b><span class="estado ok"><svg class="icono" aria-hidden="true"><use href="#i-circle-check"/></svg>Compatible</span></li>
+            <li><span class="pos">2</span><b>Retinol + ácido glicólico</b><span class="estado alt"><svg class="icono" aria-hidden="true"><use href="#i-arrow-left-right"/></svg>Conviene alternar</span></li>
+            <li><span class="pos">3</span><b>Retinol + peróxido de benzoílo</b><span class="estado mal"><svg class="icono" aria-hidden="true"><use href="#i-triangle-alert"/></svg>Conflicto conocido</span></li>
+            <li><span class="pos">4</span><b>Retinol + ácido salicílico</b><span class="estado alt"><svg class="icono" aria-hidden="true"><use href="#i-arrow-left-right"/></svg>Conviene alternar</span></li>
+            <li><span class="pos">5</span><b>Dos tónicos con ácido glicólico</b><span class="estado alt"><svg class="icono" aria-hidden="true"><use href="#i-arrow-left-right"/></svg>Conviene alternar</span></li>
+          </ol>
+          <p class="ejemplo"><svg class="icono" aria-hidden="true"><use href="#i-info"/></svg>Ejemplo ilustrativo · ranking del mes</p>
+        </article>
+        <article class="informe" style="--i:2" role="tabpanel" id="inf-2" aria-labelledby="pest-2">
+          <div class="cabeza-informe"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-triangle-alert"/></svg></span><div><h3>Conflictos más frecuentes</h3><p>Qué choques aparecen en las rutinas cargadas: dónde hace falta educar a la consumidora.</p></div></div>
+          <div class="grafico" id="g-conflictos"><div class="lienzo"></div></div>
+          <p class="ejemplo"><svg class="icono" aria-hidden="true"><use href="#i-info"/></svg>Ejemplo ilustrativo · % de las rutinas con alguna alerta</p>
+        </article>
+        <article class="informe" style="--i:3" role="tabpanel" id="inf-3" aria-labelledby="pest-3">
+          <div class="cabeza-informe"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-map-pin"/></svg></span><div><h3>Productos más escaneados por región</h3><p>Qué categorías se escanean más en cada zona, para planificar distribución y acciones.</p></div></div>
+          <div class="regiones" role="tablist" aria-label="Región">
+            <button type="button" role="tab" aria-selected="true" data-region="amba">AMBA</button>
+            <button type="button" role="tab" aria-selected="false" data-region="cordoba">Córdoba</button>
+            <button type="button" role="tab" aria-selected="false" data-region="rosario">Rosario</button>
+            <button type="button" role="tab" aria-selected="false" data-region="mendoza">Mendoza</button>
+          </div>
+          <div class="grafico" id="g-regiones"><div class="lienzo"></div></div>
+          <p class="ejemplo"><svg class="icono" aria-hidden="true"><use href="#i-info"/></svg>Ejemplo ilustrativo · % de los escaneos de la región</p>
+        </article>
+          </div>
+        </div>
+        <div class="carrusel-controles">
+          <button type="button" class="carrusel-flecha" data-anterior aria-label="Informe anterior"><svg class="icono" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+          <div class="carrusel-puntos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <button type="button" class="carrusel-flecha" data-siguiente aria-label="Informe siguiente"><svg class="icono" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+          <button type="button" class="carrusel-pausa" data-pausa aria-label="Pausar el pase automático" title="Pausar"><svg class="icono" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icono" aria-hidden="true"><use href="#i-play"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Una base que crece ============ -->
+  <section class="seccion" id="base">
+    <div class="contenedor base">
+      <div class="revelar">
+        <div class="encabezado-seccion" style="margin-bottom:0">
+          <p class="sobretitulo">Una base que crece</p>
+          <h2>Cada mes, <em>más consumidoras</em> detrás de cada dato</h2>
+          <p>Desde el lanzamiento, cada mes se suman usuarias nuevas. Cada laboratorio que se suma recibe datos de una base más grande y tendencias más claras.</p>
+        </div>
+        <ul class="crece-puntos">
+          <li><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-users"/></svg></span><div><b>Más usuarias cada mes</b><span>La base crece desde el primer día.</span></div></li>
+          <li><span class="chip salvia"><svg class="icono" aria-hidden="true"><use href="#i-map-pin"/></svg></span><div><b>Más regiones</b><span>Con más usuarias, más zonas del país con datos propios.</span></div></li>
+          <li><span class="chip arena"><svg class="icono" aria-hidden="true"><use href="#i-chart-column"/></svg></span><div><b>Tendencias más claras</b><span>Cuantas más consultas, más firme cada informe.</span></div></li>
+        </ul>
+      </div>
+      <figure class="tarjeta-grafico curva-crece revelar">
+        <figcaption><b>Usuarias activas</b><span>Tendencia del plan: cuántas veces crece la base respecto del primer año</span></figcaption>
+        <svg class="crecimiento" viewBox="0 0 640 480" role="img" aria-label="Curva que sube año a año: al cierre del quinto año, las usuarias activas son unas 24 veces las del primer año">
+          <defs>
+            <linearGradient id="relleno-crece" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--g-2)" stop-opacity=".28"/><stop offset="1" stop-color="var(--g-2)" stop-opacity="0"/></linearGradient>
+          </defs>
+          <g class="grilla"><line class="eje" x1="70" x2="620" y1="440" y2="440"/><line x1="70" x2="620" y1="335" y2="335"/><line x1="70" x2="620" y1="230" y2="230"/><line x1="70" x2="620" y1="125" y2="125"/><line x1="70" x2="620" y1="20" y2="20"/><line x1="176" x2="176" y1="440" y2="446"/><line x1="282" x2="282" y1="440" y2="446"/><line x1="388" x2="388" y1="440" y2="446"/><line x1="494" x2="494" y1="440" y2="446"/><line x1="600" x2="600" y1="440" y2="446"/></g>
+          <g class="ejes"><text x="58" y="444" text-anchor="end">0</text><text x="58" y="339" text-anchor="end">×6</text><text x="58" y="234" text-anchor="end">×12</text><text x="58" y="129" text-anchor="end">×18</text><text x="58" y="24" text-anchor="end">×24</text><text x="123" y="464" text-anchor="middle">Año 1</text><text x="229" y="464" text-anchor="middle">Año 2</text><text x="335" y="464" text-anchor="middle">Año 3</text><text x="441" y="464" text-anchor="middle">Año 4</text><text x="547" y="464" text-anchor="middle">Año 5</text></g>
+          <text class="titulo-eje" x="0" y="-8">Veces las usuarias activas del primer año</text>
+          <g class="trazo-crece">
+            <path class="area" d="M70 436 C 88 433, 141 435, 176 422 C 211 410, 247 388, 282 362 C 317 336, 353 302, 388 269 C 423 236, 459 204, 494 164 C 529 123, 582 50, 600 27 L 600 440 L 70 440 Z" fill="url(#relleno-crece)"/>
+            <path class="linea" d="M70 436 C 88 433, 141 435, 176 422 C 211 410, 247 388, 282 362 C 317 336, 353 302, 388 269 C 423 236, 459 204, 494 164 C 529 123, 582 50, 600 27"/>
+          </g>
+          <circle class="punto-inicio" cx="70" cy="436" r="6"/>
+          <text class="rotulo" x="70" y="414">Lanzamiento</text>
+          <g class="punta"><circle class="latido" cx="600" cy="27" r="7"/><circle class="punto-fin" cx="600" cy="27" r="7"/></g>
+          <g class="flecha-sube"><path d="M455 72 l10 -14 l10 14 M465 58 v26"/></g>
+          <text class="rotulo fuerte" x="445" y="78" text-anchor="end">Cada mes, más</text>
+        </svg>
+        <p class="ejemplo"><svg class="icono" aria-hidden="true"><use href="#i-info"/></svg>Curva ilustrativa: muestra la tendencia esperada del plan, no datos reales</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ Para qué sirve ============ -->
+  <section class="seccion clara" id="para-que">
+    <div class="contenedor">
+      <div class="encabezado-seccion revelar">
+        <p class="sobretitulo">Para qué le sirve a tu marca</p>
+        <h2>Un estudio de mercado <em>que se actualiza solo</em></h2>
+        <p>En vez de encargar una investigación propia sobre qué buscan y combinan las consumidoras, la tenés en un informe por categoría y, si querés, mes a mes en el tablero.</p>
+      </div>
+      <div class="usos revelar">
+        <article class="uso" style="--i:0"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-rocket"/></svg></span><h3>Lanzamientos</h3><p>Qué activos crecen en búsquedas antes de que se conviertan en tendencia.</p></article>
+        <article class="uso" style="--i:1"><span class="chip salvia"><svg class="icono" aria-hidden="true"><use href="#i-message-circle"/></svg></span><h3>Comunicación</h3><p>Qué mitos aclarar: si miles preguntan por vitamina C y niacinamida, hay una duda que tu marca puede responder.</p></article>
+        <article class="uso" style="--i:2"><span class="chip arena"><svg class="icono" aria-hidden="true"><use href="#i-store"/></svg></span><h3>Distribución</h3><p>Qué categorías se escanean más en cada región, para decidir dónde reforzar.</p></article>
+        <article class="uso" style="--i:3"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span><h3>Punto de venta</h3><p>Qué combinaciones generan dudas, para capacitar a quienes atienden en farmacias y perfumerías.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Reglas claras ============ -->
+  <section class="seccion" id="reglas">
+    <div class="contenedor reglas-zona">
+      <div class="revelar">
+        <p class="sobretitulo">Reglas claras</p>
+        <h2 class="grande">Vendemos tendencias, <em>nunca personas.</em></h2>
+        <p class="frase">La app vale porque las usuarias confían en que es neutral. Por eso estas reglas no se negocian con ningún laboratorio.</p>
+      </div>
+      <ul class="compromisos revelar">
+        <li style="--i:0"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-eye-off"/></svg></span><div><b>Nunca datos personales</b><span>Ni nombres, ni mails, ni la rutina de una persona: solo totales y porcentajes.</span></div></li>
+        <li style="--i:1"><span class="chip salvia"><svg class="icono" aria-hidden="true"><use href="#i-chart-column"/></svg></span><div><b>Anónimos y agregados</b><span>Búsquedas, consultas y escaneos sumados, siempre en grupos de 50 usuarias o más.</span></div></li>
+        <li style="--i:2"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-ban"/></svg></span><div><b>Sin influencia en las recomendaciones</b><span>Ningún laboratorio puede cambiar un resultado ni pagar para aparecer como producto sugerido.</span></div></li>
+        <li style="--i:3"><span class="chip salvia"><svg class="icono" aria-hidden="true"><use href="#i-stethoscope"/></svg></span><div><b>Con aval dermatológico</b><span>Las reglas de compatibilidad las revisa y firma una dermatóloga asesora.</span></div></li>
+        <li style="--i:4"><span class="chip arena"><svg class="icono" aria-hidden="true"><use href="#i-file-text"/></svg></span><div><b>Cada dato, con su ficha</b><span>El informe dice cuántos casos tiene cada indicador y qué no permite afirmar.</span></div></li>
+        <li style="--i:5"><span class="chip arena"><svg class="icono" aria-hidden="true"><use href="#i-landmark"/></svg></span><div><b>Ley 25.326</b><span>Las bases de datos se inscriben ante la AAIP, según la Ley de Protección de Datos Personales.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ Precio y cómo empezamos ============ -->
+  <section class="seccion clara" id="precio">
+    <div class="contenedor precio-zona">
+      <article class="tarjeta-precio revelar">
+        <p class="sobretitulo">Precios</p>
+        <span class="etq-lab">Para empezar</span>
+        <h3>Informe diagnóstico</h3>
+        <p class="monto"><b>USD <span data-contar="2000">2.000</span></b><span>una sola vez, por categoría</span></p>
+        <ul>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>Activos, combinaciones y conflictos de la categoría</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>90 días de datos, con la ficha de la muestra</li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>Entrega en diez días hábiles</li>
+        </ul>
+        <div class="otros-lab">
+          <div class="producto-lab"><b>Tablero mensual</b><span class="valor-lab">USD 600 <small>por mes</small></span><span class="det-lab">Para quienes ya tienen su informe y quieren seguirlo mes a mes.</span></div>
+          <div class="producto-lab"><b>Patrocinio educativo</b><span class="valor-lab">USD 800 <small>por mes</small></span><span class="det-lab">Una guía por mes, revisada por la dermatóloga. Un patrocinador por categoría.</span></div>
+        </div>
+        <p class="nota">Precios de lanzamiento del plan de negocio, netos de IVA. El tablero y el patrocinio, desde 2029.</p>
+      </article>
+      <div class="revelar">
+        <p class="sobretitulo">Cómo empezamos</p>
+        <h2 class="grande">Tres pasos, <em>sin compromiso</em> al principio</h2>
+        <ol class="pasos-lab">
+          <li style="--p:0"><span class="numero-paso">1</span><div><b>Reunión de diagnóstico</b><span>Una charla corta para entender qué decisión tienen por delante: un lanzamiento, una campaña.</span></div></li>
+          <li style="--p:1"><span class="numero-paso">2</span><div><b>Propuesta con un informe de ejemplo</b><span>La metodología, la ficha de la muestra y un informe de muestra de tu categoría.</span></div></li>
+          <li style="--p:2"><span class="numero-paso">3</span><div><b>Tu informe en diez días hábiles</b><span>Y si te sirvió, el tablero mensual para seguir de cerca esa decisión.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Preguntas ============ -->
+  <section class="seccion" id="preguntas">
+    <div class="contenedor preguntas-zona revelar">
+      <div>
+        <div class="encabezado-seccion">
+          <p class="sobretitulo">Preguntas</p>
+          <h2>Lo que nos preguntan las marcas</h2>
+        </div>
+        <div class="otra-duda">
+          <b>¿Querés verlo con tus categorías?</b>
+          <p>Te armamos un tablero de muestra con datos de ejemplo.</p>
+          <a href="#contacto">Pedilo acá<svg class="icono" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </div>
+      <div class="preguntas">
+        <div class="pregunta" style="--q:0"><button type="button" aria-expanded="false" aria-controls="respuesta-0"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-user"/></svg></span>¿Reciben datos personales de las usuarias?<span class="mas" aria-hidden="true"></span></button><div class="respuesta" id="respuesta-0" role="region"><div><p>No. Nunca. Los informes y el tablero muestran solo datos anónimos y agregados, siempre de grupos de 50 usuarias o más: cuántas búsquedas, consultas o escaneos hubo de un activo, una combinación o un producto.</p></div></div></div><div class="pregunta" style="--q:1"><button type="button" aria-expanded="false" aria-controls="respuesta-1"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-scale"/></svg></span>¿Pagar el informe cambia lo que recomienda la app?<span class="mas" aria-hidden="true"></span></button><div class="respuesta" id="respuesta-1" role="region"><div><p>No. Las recomendaciones salen solo de la compatibilidad de los ingredientes. Ningún laboratorio puede influir en ellas ni aparecer como producto patrocinado.</p></div></div></div><div class="pregunta" style="--q:2"><button type="button" aria-expanded="false" aria-controls="respuesta-2"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-chart-column"/></svg></span>¿De dónde salen los datos?<span class="mas" aria-hidden="true"></span></button><div class="respuesta" id="respuesta-2" role="region"><div><p>De lo que las usuarias hacen en la app: lo que buscan, lo que escanean y las combinaciones que consultan. Se mide con Firebase y se procesa sin datos personales.</p></div></div></div><div class="pregunta" style="--q:3"><button type="button" aria-expanded="false" aria-controls="respuesta-3"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-refresh-cw"/></svg></span>¿Cada cuánto se actualiza?<span class="mas" aria-hidden="true"></span></button><div class="respuesta" id="respuesta-3" role="region"><div><p>El informe toma los últimos 90 días de datos y se entrega en diez días hábiles. Si después contratás el tablero, se actualiza una vez por mes en Looker Studio.</p></div></div></div><div class="pregunta" style="--q:4"><button type="button" aria-expanded="false" aria-controls="respuesta-4"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-file-signature"/></svg></span>¿Cómo empezamos?<span class="mas" aria-hidden="true"></span></button><div class="respuesta" id="respuesta-4" role="region"><div><p>Con una reunión corta para entender qué decisión tienen por delante. Te mostramos un informe de ejemplo y, si te sirve, armamos el de tu categoría en diez días hábiles.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Contacto ============ -->
+  <section class="seccion noche" id="contacto">
+    <span class="resplandor" style="width:520px;height:520px;right:4%;top:-14%;background:#a8473f"></span>
+    <div class="contenedor contacto-lab revelar">
+      <div>
+        <p class="sobretitulo">Contacto</p>
+        <h2>¿Lo querés ver <em>con tu marca?</em></h2>
+        <p class="bajada">Dejanos tus datos y te mostramos el tablero de muestra en una videollamada corta.</p>
+        <p class="quien"><svg class="icono" aria-hidden="true"><use href="#i-handshake"/></svg>La venta a laboratorios la lleva una de las socias fundadoras, la de dirección y producto.</p>
+      </div>
+      <div class="tarjeta-form" data-formulario>
+        <form class="form-lab" data-aviso>
+          <label>Tu nombre<input type="text" required autocomplete="name" placeholder="Nombre y apellido"></label>
+          <label>Laboratorio o marca<input type="text" required autocomplete="organization" placeholder="Empresa"></label>
+          <label>Mail de trabajo<input type="email" required autocomplete="email" placeholder="nombre@empresa.com"></label>
+          <button class="boton boton-claro" type="submit">Pedir el informe de muestra<svg class="icono" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        </form>
+        <p class="gracias"><svg class="icono" aria-hidden="true"><use href="#i-circle-check"/></svg>¡Gracias! Te escribimos para coordinar la videollamada.</p>
+        <p class="aclaracion-form">Página de demostración del proyecto: el formulario no envía datos.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <div>
+      <a class="marca" href="index.html"><img src="img/logo.png" alt="">SOU</a>
+      <p class="lema">Combiná sin dudas.</p>
+    </div>
+    <div>
+      <h4>El sitio</h4>
+      <ul>
+        <li><a href="index.html">Para ti</a></li>
+        <li><a href="index.html#probala">Tu rutina</a></li>
+        <li><a href="index.html#planes">Planes</a></li>
+        <li><a href="laboratorios.html">Para laboratorios</a></li>
+      </ul>
+    </div>
+    <div class="creditos">
+      <span>© 2026 SOU Skincare App · Argentina. La app todavía no está publicada: las pantallas, los productos y los datos de los informes son de ejemplo.</span>
+      <span>Íconos: Lucide (ISC) · Tipografía: DM Sans (OFL)</span>
+    </div>
+  </div>
+</footer>
+<script src="js/sou.js?v=10bcc746"></script>
+<script src="js/graficos.js?v=1df6650a"></script>
+<script src="js/laboratorios.js?v=d4c022d6"></script>
+</body>
+</html>

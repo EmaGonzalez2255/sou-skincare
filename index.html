@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOU · Combiná tu skincare sin dudas</title>
+<meta name="description" content="SOU es la app que te dice, en segundos y sin productos patrocinados, si tus productos de skincare se pueden usar juntos y en qué orden. Pensada para los productos que comprás en Argentina.">
+<meta name="theme-color" content="#fff7f6">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<script>
+  // El tema se aplica antes de pintar, para que no parpadee. Por defecto, claro.
+  (() => { let t = null; try { t = localStorage.getItem('sou-tema'); } catch {} document.documentElement.setAttribute('data-tema', t || 'claro'); })();
+</script>
+<link rel="preload" href="fonts/DMSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&display=swap">
+<link rel="stylesheet" href="css/sou.css?v=73e168bc">
+<link rel="stylesheet" href="css/inicio.css?v=71eb1cb6">
+</head>
+<body>
+<svg class="oculto" aria-hidden="true" focusable="false"><symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M4.929 4.929 19.07 19.071" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-circle-dollar-sign" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" /> <path d="M12 18V6" /></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <path d="M12 17h.01" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M12 7v14" /> <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /> <rect x="3" y="7" width="18" height="4" rx="1" /></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /> <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /> <path d="M8 6v8" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-scan-barcode" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M8 7v10" /> <path d="M12 7v10" /> <path d="M17 7v10" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4" /> <path d="m18 2 4 4-4 4" /> <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /> <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /> <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2" /> <path d="M5 2v2" /> <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" /> <path d="M8 15a6 6 0 0 0 12 0v-3" /> <circle cx="20" cy="10" r="2" /></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="p-frasco" viewBox="0 0 32 32"><rect x="12" y="2" width="8" height="6.5" rx="1.6" style="fill:var(--fm-tapa,#5a3a32)"/><path d="M13 8h6v3c3.2 1 5 3.2 5 6.2V27a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3v-9.8C8 14.2 9.8 12 13 11z" style="fill:var(--fm,#e98b8c)"/><rect x="11" y="17" width="10" height="8" rx="1.6" fill="#fff" fill-opacity=".8"/><rect x="9.8" y="14.5" width="1.6" height="11" rx=".8" fill="#fff" fill-opacity=".35"/></symbol><symbol id="p-gotero" viewBox="0 0 32 32"><rect x="13" y="2" width="6" height="7.5" rx="3" style="fill:var(--fm-tapa,#5a3a32)"/><rect x="11.5" y="8" width="9" height="4.5" rx="1.2" style="fill:var(--fm-tapa,#5a3a32)"/><rect x="8.5" y="12" width="15" height="18" rx="4.5" style="fill:var(--fm,#e98b8c)"/><rect x="11" y="17" width="10" height="7.5" rx="1.6" fill="#fff" fill-opacity=".8"/><rect x="10" y="13.5" width="1.8" height="13" rx=".9" fill="#fff" fill-opacity=".35"/></symbol><symbol id="p-pote" viewBox="0 0 32 32"><rect x="6.5" y="8.5" width="19" height="6.5" rx="2.2" style="fill:var(--fm-tapa,#5a3a32)"/><rect x="5" y="14" width="22" height="14.5" rx="5" style="fill:var(--fm,#e98b8c)"/><rect x="9" y="18" width="14" height="6.5" rx="1.6" fill="#fff" fill-opacity=".8"/></symbol><symbol id="p-tubo" viewBox="0 0 32 32"><rect x="7" y="2" width="18" height="3.2" rx="1.2" style="fill:var(--fm,#e98b8c)"/><path d="M7.6 4.5h16.8L22.4 23H9.6z" style="fill:var(--fm,#e98b8c)"/><rect x="10" y="22.5" width="12" height="7.5" rx="2.2" style="fill:var(--fm-tapa,#5a3a32)"/><rect x="11" y="9" width="10" height="7" rx="1.6" fill="#fff" fill-opacity=".8"/><rect x="9.4" y="6" width="1.6" height="14" rx=".8" fill="#fff" fill-opacity=".35"/></symbol></svg>
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="index.html"><img src="img/logo.png" alt="">SOU<small>skincare</small></a>
+    <nav aria-label="Páginas"><a href="#inicio" data-nav="inicio">Inicio</a><a href="#probala" data-nav="probala">Tu rutina</a><a href="#planes" data-nav="planes">Planes</a><a href="#por-que" data-nav="para-vos">Para ti</a><a href="laboratorios.html" data-nav="lab">Para laboratorios</a></nav>
+    <button class="boton-redondo boton-tema" type="button" id="boton-tema" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro u oscuro"><svg class="icono luna" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icono sol" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    <button class="boton-redondo boton-menu" type="button" id="boton-menu" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu-movil"><svg class="icono" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <a class="boton boton-rosa" href="#lista">Quiero probarla</a>
+  </div>
+</header>
+<nav class="menu-movil" id="menu-movil" aria-label="Páginas"><a href="#inicio" data-nav="inicio">Inicio</a><a href="#probala" data-nav="probala">Tu rutina</a><a href="#planes" data-nav="planes">Planes</a><a href="#por-que" data-nav="para-vos">Para ti</a><a href="laboratorios.html" data-nav="lab">Para laboratorios</a><a class="boton boton-rosa" href="#lista">Quiero probarla</a></nav>
+
+<main id="inicio">
+  <!-- ============ Portada ============ -->
+  <section class="portada" data-nav="inicio">
+    <span class="mancha m1"></span><span class="mancha m2"></span><span class="mancha m3"></span>
+    <div class="burbujas" aria-hidden="true"><i style="left:8%;--t:10px;--d:13s;--r:-2s"></i><i style="left:16%;--t:6px;--d:10s;--r:-6s"></i><i style="left:27%;--t:14px;--d:16s;--r:-9s"></i><i style="left:38%;--t:7px;--d:11s;--r:-1s"></i><i style="left:49%;--t:11px;--d:14s;--r:-4s"></i><i style="left:57%;--t:5px;--d:9s;--r:-7s"></i><i style="left:64%;--t:16px;--d:18s;--r:-12s"></i><i style="left:71%;--t:8px;--d:12s;--r:-3s"></i><i style="left:79%;--t:12px;--d:15s;--r:-8s"></i><i style="left:86%;--t:6px;--d:10s;--r:-5s"></i><i style="left:93%;--t:9px;--d:13s;--r:-10s"></i><i style="left:33%;--t:5px;--d:8s;--r:-11s"></i></div>
+    <div class="contenedor">
+      <div class="revelar">
+        <span class="etiqueta"><svg class="icono" aria-hidden="true"><use href="#i-map-pin"/></svg>Pensada para los productos que comprás en Argentina</span>
+        <h1>Escaneá tu skincare&nbsp;y <em>combiná sin dudas.<svg class="trazo" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 90 6, 200 4, 396 12"/></svg></em></h1>
+        <p class="bajada">SOU te dice en segundos, y sin productos patrocinados, si tus productos se pueden usar juntos y en qué orden aplicarlos, de mañana y de noche.</p>
+        <div class="acciones">
+          <a class="boton boton-rosa" href="#lista">Quiero probarla<svg class="icono icono-flecha" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="boton boton-borde" href="#probala"><svg class="icono" aria-hidden="true"><use href="#i-sparkles"/></svg>Probala acá mismo</a>
+        </div>
+        <div class="datos-portada">
+          <span><svg class="icono" aria-hidden="true"><use href="#i-circle-check"/></svg>Gratis para empezar</span>
+          <span><svg class="icono" aria-hidden="true"><use href="#i-ban"/></svg>Cero productos patrocinados</span>
+          <span><svg class="icono" aria-hidden="true"><use href="#i-smartphone"/></svg>Android y iPhone</span>
+        </div>
+      </div>
+      <div class="figura-portada revelar" aria-hidden="true">
+        <span class="halo"></span>
+        <div class="tel" style="--w:300">
+          <div class="tel-marco"><div class="tel-pantalla">
+            <div class="tel-estado claro"><span>9:41</span><i class="isla"></i><span class="senales"><i></i><i></i><i></i><i></i><b></b></span></div>
+            <div class="app escaner">
+              <svg class="escena" viewBox="0 0 300 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-escena="portada">
+  <defs>
+    <linearGradient id="fondo-portada" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e4c4b"/><stop offset=".5" stop-color="#a08a82"/><stop offset="1" stop-color="#cdb9ad"/></linearGradient>
+    <linearGradient id="frasco-portada" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--fr-1,#f3c3cb)"/><stop offset="1" style="stop-color:var(--fr-2,#d98b98)"/></linearGradient>
+    <linearGradient id="laser-portada" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6b81" stop-opacity="0"/><stop offset=".5" stop-color="#ff6b81"/><stop offset="1" stop-color="#ff6b81" stop-opacity="0"/></linearGradient>
+    <filter id="desenfoque-portada" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <rect width="300" height="640" fill="url(#fondo-portada)"/>
+  <g filter="url(#desenfoque-portada)">
+    <circle cx="236" cy="96" r="70" fill="#fff" opacity=".28"/>
+    <rect x="-20" y="430" width="340" height="26" fill="#6e5a55"/>
+    <rect x="6" y="250" width="58" height="182" rx="18" fill="#e9d4cc"/>
+    <rect x="18" y="226" width="34" height="30" rx="6" fill="#3e3034"/>
+    <rect x="236" y="320" width="76" height="112" rx="24" fill="#c3d8c7"/>
+    <rect x="244" y="300" width="60" height="26" rx="8" fill="#e8e1d6"/>
+  </g>
+  <g transform="translate(0 -35)">
+    <rect x="127" y="114" width="46" height="46" rx="8" fill="#5a3a32"/>
+    <rect x="132" y="156" width="36" height="13" rx="2" fill="#6a4238"/>
+    <rect x="88" y="164" width="124" height="250" rx="30" fill="url(#frasco-portada)"/>
+    <rect x="99" y="180" width="10" height="208" rx="5" fill="#fff" opacity=".3"/>
+    <rect x="104" y="204" width="92" height="166" rx="10" fill="#fffafa"/>
+    <text x="150" y="228" text-anchor="middle" font-size="8.5" letter-spacing="2.2" fill="#9a7b73" data-e="tipo">TÓNICO</text>
+    <text x="150" y="249" text-anchor="middle" font-size="13" fill="#5a3a32" class="e-nombre" data-e="nombre">Ácido glicólico</text>
+    <text x="150" y="265" text-anchor="middle" font-size="9" fill="#86655d" data-e="dato">7% · 200 ml</text>
+    <g fill="#5a3a32"><rect x="114.00" y="292" width="2.48" height="40"/><rect x="117.72" y="292" width="1.24" height="40"/><rect x="121.45" y="292" width="3.72" height="40"/><rect x="126.41" y="292" width="1.24" height="40"/><rect x="128.90" y="292" width="2.48" height="40"/><rect x="133.86" y="292" width="1.24" height="40"/><rect x="138.83" y="292" width="1.24" height="40"/><rect x="141.31" y="292" width="2.48" height="40"/><rect x="145.03" y="292" width="1.24" height="40"/><rect x="148.76" y="292" width="3.72" height="40"/><rect x="153.72" y="292" width="2.48" height="40"/><rect x="157.45" y="292" width="1.24" height="40"/><rect x="159.93" y="292" width="3.72" height="40"/><rect x="166.14" y="292" width="1.24" height="40"/><rect x="168.62" y="292" width="2.48" height="40"/><rect x="172.34" y="292" width="1.24" height="40"/><rect x="177.31" y="292" width="1.24" height="40"/><rect x="181.03" y="292" width="2.48" height="40"/><rect x="184.76" y="292" width="1.24" height="40"/></g>
+    <text x="150" y="344" text-anchor="middle" font-size="7" letter-spacing=".5" fill="#5a3a32">779 2026 31415 9</text>
+    <g class="esquinas" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M98 296v-14h14M202 296v-14h-14M98 340v14h14M202 340v14h-14"/>
+    </g>
+    <g class="laser"><rect x="96" y="284" width="108" height="10" fill="url(#laser-portada)" opacity=".35"/><rect x="96" y="288" width="108" height="2.4" fill="url(#laser-portada)"/></g>
+  </g>
+</svg>
+              <span class="pista">Apuntá al código de barras</span>
+              <div class="hoja">
+                <small>Producto identificado</small>
+                <div class="app-item"><span class="mini pr-glicolico"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-frasco"/></svg></span><div><b>Tónico con ácido glicólico 7%</b><small>Exfoliante · 200 ml</small></div></div>
+                <div class="app-resultado alt"><span class="ico"><svg class="icono" aria-hidden="true"><use href="#i-arrow-left-right"/></svg></span><b>Conviene alternar</b><span>con tu sérum de retinol</span></div>
+                <span class="app-boton">Ver por qué<svg class="icono" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+              </div>
+            </div>
+          </div></div>
+        </div>
+        <div class="vidrio v1"><span class="chip ok"><svg class="icono" aria-hidden="true"><use href="#i-circle-check"/></svg></span><div><b>Vitamina C + niacinamida</b>Compatible: el choque es un mito</div></div>
+        <div class="vidrio v2"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-ban"/></svg></span><div><b>0 productos patrocinados</b>Todo sale de los ingredientes</div></div>
+        <div class="vidrio v3"><span class="chip mal"><svg class="icono" aria-hidden="true"><use href="#i-triangle-alert"/></svg></span><div><b>Peróxido + retinol</b>Conflicto: uno de día, otro de noche</div></div>
+      </div>
+    </div>
+    <svg class="curva" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 380 0 1060 0 1440 60 Z" fill="currentColor"/></svg>
+  </section>
+
+  <!-- ============ Por qué ============ -->
+  <section class="seccion clara" id="por-que" data-nav="para-vos">
+    <div class="contenedor">
+      <div class="por-que">
+        <div class="revelar">
+          <p class="sobretitulo">Por qué SOU</p>
+          <h2 class="grande">Información sobra. <em>Lo difícil es aplicarla</em> a tu rutina.</h2>
+          <p class="frase">Videos, reseñas, la IA, la farmacia, una amiga: cada uno dice algo distinto, y al final tenés que decidir sola si ese sérum nuevo va con lo que ya usás. SOU hace ese cruce por vos.</p>
+          <p class="fuente-dato"><svg class="icono" aria-hidden="true"><use href="#i-users"/></svg>Encuesta propia a 57 personas que usan o les interesa el skincare, 2026.</p>
+        </div>
+        <div class="datos-encuesta revelar">
+          <article class="dato-grande" style="--i:0">
+            <span class="numero"><span data-contar="82.4" data-decimales="1">82,4</span>%</span>
+            <p>dudó alguna vez si dos productos se podían usar juntos.</p>
+            <span class="barrita" style="--v:82.4%"><i></i></span>
+          </article>
+          <article class="dato-grande" style="--i:1">
+            <span class="numero"><span data-contar="54.4" data-decimales="1">54,4</span>%</span>
+            <p>le pregunta a ChatGPT u otra IA; el 50,9%, a TikTok.</p>
+            <span class="barrita" style="--v:54.4%"><i></i></span>
+          </article>
+          <article class="dato-grande" style="--i:2">
+            <span class="numero"><span data-contar="61.4" data-decimales="1">61,4</span>%</span>
+            <p>lo que más quiere es saber si sus productos son compatibles.</p>
+            <span class="barrita" style="--v:61.4%"><i></i></span>
+          </article>
+          <article class="dato-grande destacado" style="--i:3">
+            <span class="numero"><span data-contar="80.7" data-decimales="1">80,7</span>%</span>
+            <p>usaría una app que analice su rutina y le diga si combina.</p>
+            <span class="barrita" style="--v:80.7%"><i></i></span>
+          </article>
+        </div>
+      </div>
+
+      <p class="titulo-linea revelar">Lo que cambia con SOU</p>
+      <div class="antes-despues revelar">
+        <div class="cambio">
+          <p class="antes"><svg class="icono" aria-hidden="true"><use href="#i-search"/></svg><s>Googlear cada ingrediente</s></p>
+          <div class="ahora"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-scan-barcode"/></svg></span><div><b>Escaneás y listo</b><span>Con el código de barras</span></div></div>
+        </div>
+        <div class="cambio">
+          <p class="antes"><svg class="icono" aria-hidden="true"><use href="#i-shuffle"/></svg><s>Videos que se contradicen</s></p>
+          <div class="ahora"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-badge-check"/></svg></span><div><b>Reglas con fuente</b><span>Validadas por profesionales</span></div></div>
+        </div>
+        <div class="cambio">
+          <p class="antes"><svg class="icono" aria-hidden="true"><use href="#i-circle-help"/></svg><s>"¿Esto va de día o de noche?"</s></p>
+          <div class="ahora"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-sun-moon"/></svg></span><div><b>Tu rutina AM y PM</b><span>Con el orden de cada paso</span></div></div>
+        </div>
+        <div class="cambio">
+          <p class="antes"><svg class="icono" aria-hidden="true"><use href="#i-megaphone"/></svg><s>Recomendaciones pagas</s></p>
+          <div class="ahora"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-shield-check"/></svg></span><div><b>Cero patrocinados</b><span>Nadie paga por aparecer</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Cómo funciona ============ -->
+  <section class="seccion" id="como-funciona" data-nav="para-vos">
+    <div class="contenedor">
+      <div class="encabezado-seccion centrado revelar">
+        <p class="sobretitulo">Cómo funciona</p>
+        <h2>Cuatro pasos, <em>cero tecnicismos</em></h2>
+        <p>De "¿lo puedo usar con lo que tengo?" a saber exactamente cuándo aplicarlo.</p>
+      </div>
+      <div class="recorrido revelar">
+        <div class="linea-recorrido" aria-hidden="true"><i></i></div>
+
+        <figure class="paso" style="--p:0">
+          <span class="numero-paso">1</span>
+          <div class="tel" style="--w:232" aria-hidden="true">
+            <div class="tel-marco"><div class="tel-pantalla">
+              <div class="tel-estado"><span>9:41</span><i class="isla"></i><span class="senales"><i></i><i></i><i></i><i></i><b></b></span></div>
+              <div class="app">
+                <div class="app-cabecera chica"><span class="app-volver"><svg class="icono" aria-hidden="true"><use href="#i-x"/></svg></span><b>Sumar producto</b></div>
+                <div class="app-buscar"><svg class="icono" aria-hidden="true"><use href="#i-search"/></svg><b>vitamina c</b><i class="cursor"></i></div>
+                <div class="app-etiquetas" style="margin-top:.8em"><span class="activa">Sérums</span><span>Limpieza</span><span>Protección</span></div>
+                <p class="app-titulito">Resultados</p>
+                <ul class="app-lista">
+                  <li class="app-item"><span class="mini pr-vitc"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-gotero"/></svg></span><div><b>Sérum de vitamina C 10%</b><small>Antioxidante · 30 ml</small></div></li>
+                  <li class="app-item"><span class="mini pr-vitc"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-pote"/></svg></span><div><b>Crema con vitamina C</b><small>Hidratante · 50 g</small></div></li>
+                  <li class="app-item"><span class="mini pr-protector"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-tubo"/></svg></span><div><b>Protector FPS 50 con vit. C</b><small>Protección · 50 ml</small></div></li>
+                </ul>
+                <div class="app-escanear-grande"><svg class="icono" aria-hidden="true"><use href="#i-scan-barcode"/></svg><div><b>¿Lo tenés en la mano?</b><small>Escaneá el código de barras</small></div></div>
+              </div>
+            </div></div>
+          </div>
+          <figcaption><b>Escaneá o buscá</b>El código de barras trae la ficha con sus ingredientes. Si no lo tenés a mano, lo buscás por nombre.</figcaption>
+        </figure>
+
+        <figure class="paso" style="--p:1">
+          <span class="numero-paso">2</span>
+          <div class="tel" style="--w:232" aria-hidden="true">
+            <div class="tel-marco"><div class="tel-pantalla">
+              <div class="tel-estado"><span>9:41</span><i class="isla"></i><span class="senales"><i></i><i></i><i></i><i></i><b></b></span></div>
+              <div class="app">
+                <div class="app-cabecera"><div><small>Hola, Sofía</small><b>Mi rutina</b></div><span class="avatar">S</span></div>
+                <div class="app-seg"><span class="activo"><svg class="icono" aria-hidden="true"><use href="#i-sun"/></svg>Mañana</span><span><svg class="icono" aria-hidden="true"><use href="#i-moon"/></svg>Noche</span></div>
+                <ol class="app-lista">
+                  <li class="app-item"><span class="mini pr-limpiador"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-tubo"/></svg></span><div><b>Limpiador suave</b><small>Paso 1 · Limpieza</small></div></li>
+                  <li class="app-item"><span class="mini pr-vitc"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-gotero"/></svg></span><div><b>Sérum de vitamina C</b><small>Paso 2 · Antioxidante</small></div></li>
+                  <li class="app-item"><span class="mini pr-hidratante"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-pote"/></svg></span><div><b>Hidratante con ceramidas</b><small>Paso 3 · Hidratación</small></div></li>
+                  <li class="app-item"><span class="mini pr-protector"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-tubo"/></svg></span><div><b>Protector solar FPS 50</b><small>Paso 4 · Protección</small></div></li>
+                </ol>
+                <div class="app-aviso ok"><svg class="icono" aria-hidden="true"><use href="#i-circle-check"/></svg>Sin conflictos ni activos repetidos</div>
+                <div class="app-tabs"><span><svg class="icono" aria-hidden="true"><use href="#i-house"/></svg>Inicio</span><span class="activo"><svg class="icono" aria-hidden="true"><use href="#i-list-checks"/></svg>Rutina</span><span><i class="escanear"><svg class="icono" aria-hidden="true"><use href="#i-scan-barcode"/></svg></i></span><span><svg class="icono" aria-hidden="true"><use href="#i-history"/></svg>Historial</span><span><svg class="icono" aria-hidden="true"><use href="#i-user"/></svg>Perfil</span></div>
+              </div>
+            </div></div>
+          </div>
+          <figcaption><b>Armá tu rutina</b>Cargás de 3 a 6 productos y quedan guardados. Cada vez que sumás uno, SOU lo cruza con todos.</figcaption>
+        </figure>
+
+        <figure class="paso" style="--p:2">
+          <span class="numero-paso">3</span>
+          <div class="tel" style="--w:232" aria-hidden="true">
+            <div class="tel-marco"><div class="tel-pantalla">
+              <div class="tel-estado"><span>9:41</span><i class="isla"></i><span class="senales"><i></i><i></i><i></i><i></i><b></b></span></div>
+              <div class="app">
+                <div class="app-cabecera chica"><span class="app-volver"><svg class="icono" aria-hidden="true"><use href="#i-chevron-left"/></svg></span><b>Resultado</b></div>
+                <div class="app-item"><span class="mini pr-glicolico"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-frasco"/></svg></span><div><b>Tónico con ácido glicólico 7%</b><small>Recién escaneado</small></div></div>
+                <div class="app-resultado alt"><span class="ico"><svg class="icono" aria-hidden="true"><use href="#i-arrow-left-right"/></svg></span><b>Conviene alternar</b><span>con tu sérum de retinol</span></div>
+                <div class="app-bloque"><small>Por qué</small><p>Retinoides y exfoliantes ácidos juntos suman irritación. Mejor en noches distintas.</p></div>
+                <div class="app-bloque"><small>Cómo usarlos</small>
+                  <div class="app-turnos"><div><b><svg class="icono" aria-hidden="true"><use href="#i-moon"/></svg>Noche A</b>Retinol</div><div class="marcado"><b><svg class="icono" aria-hidden="true"><use href="#i-moon"/></svg>Noche B</b>Tónico glicólico</div></div>
+                </div>
+                <p class="app-fuente"><svg class="icono" aria-hidden="true"><use href="#i-badge-check"/></svg>Regla validada por una profesional. Fuente: bibliografía dermatológica.</p>
+              </div>
+            </div></div>
+          </div>
+          <figcaption><b>Mirá si combinan</b>Compatible, conviene alternar o conflicto conocido, con una línea que explica el porqué.</figcaption>
+        </figure>
+
+        <figure class="paso" style="--p:3">
+          <span class="numero-paso">4</span>
+          <div class="tel" style="--w:232" aria-hidden="true">
+            <div class="tel-marco"><div class="tel-pantalla">
+              <div class="tel-estado claro"><span>21:30</span><i class="isla"></i><span class="senales"><i></i><i></i><i></i><i></i><b></b></span></div>
+              <div class="app noche-app">
+                <div class="noti"><img src="img/logo.png" alt=""><div><b>SOU</b>Es hora de tu rutina de noche 🌙</div><small>ahora</small></div>
+                <div class="app-cabecera"><div><small>Martes · noche B</small><b>Rutina de noche</b></div></div>
+                <ol class="pasos-app">
+                  <li><span class="mini pr-limpiador"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-tubo"/></svg></span><div><b>Limpiador suave</b><small>1 minuto</small></div><span class="tilde hecho"><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg></span></li>
+                  <li><span class="mini pr-glicolico"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-frasco"/></svg></span><div><b>Tónico glicólico</b><small>Hoy toca este, no el retinol</small></div><span class="tilde hecho"><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg></span></li>
+                  <li><span class="mini pr-hidratante"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-pote"/></svg></span><div><b>Hidratante</b><small>Para cerrar</small></div><span class="tilde"></span></li>
+                </ol>
+              </div>
+            </div></div>
+          </div>
+          <figcaption><b>Seguí tu orden</b>Tu rutina de mañana y de noche, paso por paso, con recordatorios para no olvidarte.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Probala (la demo) ============ -->
+  <section class="seccion noche" id="probala" data-nav="probala">
+    <span class="resplandor" style="width:520px;height:520px;right:6%;top:8%;background:#a8473f"></span>
+    <span class="resplandor" style="width:380px;height:380px;left:-8%;bottom:-10%;background:#8e5646"></span>
+    <div class="burbujas" aria-hidden="true"><i style="left:8%;--t:10px;--d:13s;--r:-2s"></i><i style="left:16%;--t:6px;--d:10s;--r:-6s"></i><i style="left:27%;--t:14px;--d:16s;--r:-9s"></i><i style="left:38%;--t:7px;--d:11s;--r:-1s"></i><i style="left:49%;--t:11px;--d:14s;--r:-4s"></i><i style="left:57%;--t:5px;--d:9s;--r:-7s"></i><i style="left:64%;--t:16px;--d:18s;--r:-12s"></i><i style="left:71%;--t:8px;--d:12s;--r:-3s"></i><i style="left:79%;--t:12px;--d:15s;--r:-8s"></i><i style="left:86%;--t:6px;--d:10s;--r:-5s"></i><i style="left:93%;--t:9px;--d:13s;--r:-10s"></i><i style="left:33%;--t:5px;--d:8s;--r:-11s"></i></div>
+    <div class="contenedor demo">
+      <div class="revelar">
+        <div class="encabezado-seccion" style="margin-bottom:0">
+          <p class="sobretitulo">Tu rutina</p>
+          <h2>Sumá un producto a la rutina de Sofía</h2>
+          <p>Sofía tiene 25 años, estudia y trabaja, y usa cinco productos. Quiere sumar uno nuevo: elegí cuál y mirá qué le responde SOU.</p>
+        </div>
+        <div class="elegir" role="group" aria-label="Producto para sumar a la rutina">
+          <button type="button" class="opcion" data-producto="niacinamida" aria-pressed="false"><span class="mini pr-niacinamida"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-gotero"/></svg></span><span><b>Sérum de niacinamida 10%</b><small>Sérum · mañana</small></span><svg class="icono" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+          <button type="button" class="opcion" data-producto="glicolico" aria-pressed="false"><span class="mini pr-glicolico"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-frasco"/></svg></span><span><b>Tónico con ácido glicólico 7%</b><small>Exfoliante · noche</small></span><svg class="icono" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+          <button type="button" class="opcion" data-producto="peroxido" aria-pressed="false"><span class="mini pr-peroxido"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-tubo"/></svg></span><span><b>Gel de peróxido de benzoílo 5%</b><small>Para granitos</small></span><svg class="icono" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+          <button type="button" class="opcion" data-producto="local" aria-pressed="false"><span class="mini pr-local"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-pote"/></svg></span><span><b>Crema de una marca local</b><small>Sin la lista completa de ingredientes</small></span><svg class="icono" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+        </div>
+        <p class="aclaracion-demo"><svg class="icono" aria-hidden="true"><use href="#i-info"/></svg>Productos genéricos de ejemplo y reglas documentadas en el proyecto. SOU ordena tu rutina; no reemplaza la consulta con una dermatóloga.</p>
+      </div>
+
+      <div class="demo-telefono revelar">
+        <div class="tel" style="--w:318" id="tel-demo" data-estado="rutina" aria-live="polite">
+          <div class="tel-marco"><div class="tel-pantalla">
+            <div class="tel-estado"><span>9:41</span><i class="isla"></i><span class="senales"><i></i><i></i><i></i><i></i><b></b></span></div>
+
+            <!-- 1. La rutina de Sofía -->
+            <div class="app vista vista-rutina">
+              <div class="app-cabecera"><div><small>Hola, Sofía</small><b>Mi rutina</b></div><span class="avatar">S</span></div>
+              <p class="app-titulito" style="margin-top:0"><svg class="icono" aria-hidden="true"><use href="#i-sun"/></svg> Mañana</p>
+              <ul class="app-lista compacta">
+                <li class="app-item"><span class="mini pr-limpiador"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-tubo"/></svg></span><div><b>Limpiador suave</b></div></li>
+                <li class="app-item"><span class="mini pr-vitc"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-gotero"/></svg></span><div><b>Sérum de vitamina C 10%</b></div></li>
+                <li class="app-item"><span class="mini pr-hidratante"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-pote"/></svg></span><div><b>Hidratante con ceramidas</b></div></li>
+                <li class="app-item"><span class="mini pr-protector"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-tubo"/></svg></span><div><b>Protector solar FPS 50</b></div></li>
+              </ul>
+              <p class="app-titulito"><svg class="icono" aria-hidden="true"><use href="#i-moon"/></svg> Noche</p>
+              <ul class="app-lista compacta">
+                <li class="app-item"><span class="mini pr-limpiador"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-tubo"/></svg></span><div><b>Limpiador suave</b></div></li>
+                <li class="app-item"><span class="mini pr-retinol"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-gotero"/></svg></span><div><b>Sérum de retinol 0,3%</b></div></li>
+                <li class="app-item"><span class="mini pr-hidratante"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#p-pote"/></svg></span><div><b>Hidratante con ceramidas</b></div></li>
+              </ul>
+              <div class="app-sumar-latido"><svg class="icono" aria-hidden="true"><use href="#i-plus"/></svg>Elegí un producto para sumar</div>
+            </div>
+
+            <!-- 2. Escaneando -->
+            <div class="app escaner vista vista-escaner">
+              <svg class="escena" viewBox="0 0 300 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-escena="demo">
+  <defs>
+    <linearGradient id="fondo-demo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e4c4b"/><stop offset=".5" stop-color="#a08a82"/><stop offset="1" stop-color="#cdb9ad"/></linearGradient>
+    <linearGradient id="frasco-demo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--fr-1,#f3c3cb)"/><stop offset="1" style="stop-color:var(--fr-2,#d98b98)"/></linearGradient>
+    <linearGradient id="laser-demo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6b81" stop-opacity="0"/><stop offset=".5" stop-color="#ff6b81"/><stop offset="1" stop-color="#ff6b81" stop-opacity="0"/></linearGradient>
+    <filter id="desenfoque-demo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <rect width="300" height="640" fill="url(#fondo-demo)"/>
+  <g filter="url(#desenfoque-demo)">
+    <circle cx="236" cy="96" r="70" fill="#fff" opacity=".28"/>
+    <rect x="-20" y="430" width="340" height="26" fill="#6e5a55"/>
+    <rect x="6" y="250" width="58" height="182" rx="18" fill="#e9d4cc"/>
+    <rect x="18" y="226" width="34" height="30" rx="6" fill="#3e3034"/>
+    <rect x="236" y="320" width="76" height="112" rx="24" fill="#c3d8c7"/>
+    <rect x="244" y="300" width="60" height="26" rx="8" fill="#e8e1d6"/>
+  </g>
+  <g transform="translate(0 0)">
+    <rect x="127" y="114" width="46" height="46" rx="8" fill="#5a3a32"/>
+    <rect x="132" y="156" width="36" height="13" rx="2" fill="#6a4238"/>
+    <rect x="88" y="164" width="124" height="250" rx="30" fill="url(#frasco-demo)"/>
+    <rect x="99" y="180" width="10" height="208" rx="5" fill="#fff" opacity=".3"/>
+    <rect x="104" y="204" width="92" height="166" rx="10" fill="#fffafa"/>
+    <text x="150" y="228" text-anchor="middle" font-size="8.5" letter-spacing="2.2" fill="#9a7b73" data-e="tipo">TÓNICO</text>
+    <text x="150" y="249" text-anchor="middle" font-size="13" fill="#5a3a32" class="e-nombre" data-e="nombre">Ácido glicólico</text>
+    <text x="150" y="265" text-anchor="middle" font-size="9" fill="#86655d" data-e="dato">7% · 200 ml</text>
+    <g fill="#5a3a32"><rect x="114.00" y="292" width="2.48" height="40"/><rect x="117.72" y="292" width="1.24" height="40"/><rect x="121.45" y="292" width="3.72" height="40"/><rect x="126.41" y="292" width="1.24" height="40"/><rect x="128.90" y="292" width="2.48" height="40"/><rect x="133.86" y="292" width="1.24" height="40"/><rect x="138.83" y="292" width="1.24" height="40"/><rect x="141.31" y="292" width="2.48" height="40"/><rect x="145.03" y="292" width="1.24" height="40"/><rect x="148.76" y="292" width="3.72" height="40"/><rect x="153.72" y="292" width="2.48" height="40"/><rect x="157.45" y="292" width="1.24" height="40"/><rect x="159.93" y="292" width="3.72" height="40"/><rect x="166.14" y="292" width="1.24" height="40"/><rect x="168.62" y="292" width="2.48" height="40"/><rect x="172.34" y="292" width="1.24" height="40"/><rect x="177.31" y="292" width="1.24" height="40"/><rect x="181.03" y="292" width="2.48" height="40"/><rect x="184.76" y="292" width="1.24" height="40"/></g>
+    <text x="150" y="344" text-anchor="middle" font-size="7" letter-spacing=".5" fill="#5a3a32">779 2026 31415 9</text>
+    <g class="esquinas" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M98 296v-14h14M202 296v-14h-14M98 340v14h14M202 340v14h-14"/>
+    </g>
+    <g class="laser"><rect x="96" y="284" width="108" height="10" fill="url(#laser-demo)" opacity=".35"/><rect x="96" y="288" width="108" height="2.4" fill="url(#laser-demo)"/></g>
+  </g>
+</svg>
+              <span class="pista">Leyendo el código…</span>
+            </div>
+
+            <!-- 3. Resultado (lo completa el script) -->
+            <div class="app vista vista-resultado">
+              <div class="app-cabecera chica"><span class="app-volver"><svg class="icono" aria-hidden="true"><use href="#i-chevron-left"/></svg></span><b>Resultado</b></div>
+              <div class="app-item"><span class="mini" data-r="mini"></span><div><b data-r="nombre"></b><small>Recién escaneado</small></div></div>
+              <div class="app-resultado" data-r="caja"><span class="ico" data-r="icono"></span><b data-r="estado"></b><span data-r="con"></span></div>
+              <div class="app-bloque"><small>Por qué</small><p data-r="porque"></p></div>
+              <div class="app-bloque"><small data-r="titulo-uso">Cómo usarlo</small><div class="app-turnos" data-r="turnos"></div></div>
+              <p class="app-fuente"><svg class="icono" aria-hidden="true"><use href="#i-badge-check"/></svg><span data-r="fuente"></span></p>
+              <div class="app-comprar" data-r="comprar"><svg class="icono" aria-hidden="true"><use href="#i-store"/></svg><div>Dónde comprarlo<small>3 farmacias cerca · no cambia el resultado</small></div><svg class="icono" aria-hidden="true"><use href="#i-chevron-right"/></svg></div>
+              <span class="app-boton" data-r="foto"><svg class="icono" aria-hidden="true"><use href="#i-camera"/></svg>Mandar foto de los ingredientes</span>
+            </div>
+          </div></div>
+        </div>
+        <button type="button" class="volver-demo" id="volver-demo"><svg class="icono" aria-hidden="true"><use href="#i-refresh-cw"/></svg>Volver a la rutina</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Con respaldo ============ -->
+  <section class="seccion clara" id="respaldo" data-nav="para-vos">
+    <div class="contenedor respaldo">
+      <div class="revelar">
+        <div class="encabezado-seccion" style="margin-bottom:0">
+          <p class="sobretitulo">Con respaldo</p>
+          <h2>Cada respuesta sale de una regla, y <em>cada regla tiene su fuente</em></h2>
+          <p>SOU no opina: cruza los ingredientes con reglas documentadas.</p>
+        </div>
+        <ul class="tildes">
+          <li><span class="chip salvia"><svg class="icono" aria-hidden="true"><use href="#i-book-open"/></svg></span><span>Bibliografía dermatológica y <b>CosIng</b> (Comisión Europea).</span></li>
+          <li><span class="chip salvia"><svg class="icono" aria-hidden="true"><use href="#i-stethoscope"/></svg></span><span>Cada regla la valida una profesional de la piel.</span></li>
+          <li><span class="chip salvia"><svg class="icono" aria-hidden="true"><use href="#i-list-checks"/></svg></span><span>Antes de cada versión, se prueba con <b>30 combinaciones</b> de referencia.</span></li>
+        </ul>
+      </div>
+      <div class="reglas revelar">
+        <article class="regla" style="--i:0"><span class="estado ok"><svg class="icono" aria-hidden="true"><use href="#i-circle-check"/></svg>Compatible</span><h3>Vitamina C + niacinamida</h3><p>El choque que circula en redes es un mito.</p></article>
+        <article class="regla" style="--i:1"><span class="estado alt"><svg class="icono" aria-hidden="true"><use href="#i-arrow-left-right"/></svg>Conviene alternar</span><h3>Retinoides + ácidos</h3><p>En noches distintas, para no irritar la piel.</p></article>
+        <article class="regla" style="--i:2"><span class="estado mal"><svg class="icono" aria-hidden="true"><use href="#i-triangle-alert"/></svg>Conflicto conocido</span><h3>Peróxido + retinoides</h3><p>Juntos se degradan: uno de día y otro de noche.</p></article>
+        <article class="regla" style="--i:3"><span class="estado nd"><svg class="icono" aria-hidden="true"><use href="#i-circle-help"/></svg>Información insuficiente</span><h3>Sin la lista de ingredientes</h3><p>No da un resultado categórico hasta tener los datos.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Por qué confiar ============ -->
+  <section class="seccion" id="confianza" data-nav="para-vos">
+    <div class="contenedor">
+      <div class="encabezado-seccion revelar">
+        <p class="sobretitulo">Neutral de verdad</p>
+        <h2>Ninguna marca paga para aparecer en tu rutina</h2>
+        <p>Es la regla número uno de SOU: las sugerencias salen de la compatibilidad de los ingredientes y de los objetivos de tu piel. Nada más.</p>
+      </div>
+      <div class="bento bento-compacto bento-zona revelar">
+        <article class="bloque" style="--b:0">
+          <span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+          <h3>Cero patrocinados</h3>
+          <p>Nadie paga por cambiar un resultado. Los banners de la versión gratis son solo de farmacias, nunca de marcas.</p>
+        </article>
+        <article class="bloque" style="--b:1">
+          <span class="chip salvia"><svg class="icono" aria-hidden="true"><use href="#i-map-pin"/></svg></span>
+          <h3>Pensada para Argentina</h3>
+          <p>Arranca con los 150 a 300 productos más vendidos del país. ¿El tuyo no está? Mandás una foto y lo sumamos.</p>
+        </article>
+        <article class="bloque" style="--b:2">
+          <span class="chip arena"><svg class="icono" aria-hidden="true"><use href="#i-store"/></svg></span>
+          <h3>Dónde comprarlo, después</h3>
+          <p>Las farmacias cercanas aparecen recién después del resultado, y nunca lo cambian.</p>
+        </article>
+        <article class="bloque" style="--b:3">
+          <span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-lock"/></svg></span>
+          <h3>Tus datos, cuidados</h3>
+          <p>Tus datos personales no se venden. Los laboratorios solo ven estadísticas anónimas (Ley 25.326).</p>
+          <a class="enlace-flecha" href="laboratorios.html">Qué reciben<svg class="icono" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Planes ============ -->
+  <section class="seccion clara" id="planes" data-nav="planes" data-encuadre=".puerta">
+    <div class="contenedor">
+      <div class="encabezado-seccion centrado revelar">
+        <p class="sobretitulo">Planes</p>
+        <h2>Gratis para empezar, <em>Premium para ir a fondo</em></h2>
+        <p>Premium se paga en pesos, con Mercado Pago. Nada de dólares ni tarjetas del exterior.</p>
+      </div>
+      <div class="planes revelar">
+        <article class="plan">
+          <p class="nombre-plan">Gratis</p>
+          <p class="precio"><b>$0</b><span>para siempre</span></p>
+          <p class="bajada-plan">Todo lo que necesitás para combinar.</p>
+          <ul>
+            <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>Escaneo ilimitado</li>
+            <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>Análisis de compatibilidad con alertas</li>
+            <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>Orden de aplicación de mañana y de noche</li>
+            <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>Ficha básica de ingredientes</li>
+            <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>Banners solo de farmacias, nunca de marcas</li>
+          </ul>
+          <span class="boton boton-borde inactivo"><svg class="icono" aria-hidden="true"><use href="#i-smartphone"/></svg>Próximamente en las tiendas</span>
+        </article>
+        <article class="plan premium" id="premium">
+          <span class="cinta"><svg class="icono" aria-hidden="true"><use href="#i-sparkles"/></svg>La más completa</span>
+          <p class="nombre-plan">Premium</p>
+          <p class="precio"><b>USD <span data-contar="1.76" data-decimales="2">1,76</span></b><span>por mes · aprox. $2.746, en pesos</span></p>
+          <p class="bajada-plan">Para seguir tu rutina en el tiempo.</p>
+          <ul>
+            <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>Historial de tu rutina y tus productos</li>
+            <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>Búsqueda por ingrediente antes de comprar</li>
+            <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>Una guía nueva cada mes</li>
+            <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>Aviso si un producto de tu rutina cambia su fórmula</li>
+            <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg>Sin publicidad</li>
+          </ul>
+          <div class="puerta" data-formulario>
+            <button type="button" class="boton boton-rosa" data-abrir-puerta>Quiero Premium por USD 1,76 al mes<svg class="icono" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            <form class="aviso-form" data-aviso>
+              <label class="oculto" for="mail-premium">Tu mail</label>
+              <input id="mail-premium" type="email" required placeholder="Tu mail para avisarte" autocomplete="email">
+              <button class="boton boton-rosa" type="submit">Avisame</button>
+            </form>
+            <p class="gracias"><svg class="icono" aria-hidden="true"><use href="#i-circle-check"/></svg>¡Gracias! Te avisamos apenas Premium esté disponible.</p>
+          </div>
+          <p class="nota-plan">Precio de lanzamiento: desde 2028, USD 1,99 (unos $3.104). El precio en pesos se ajusta cada tres meses. Débito automático de Mercado Pago, cancelás cuando quieras.</p>
+        </article>
+      </div>
+      <div class="referidos revelar">
+        <span class="regalo"><svg class="icono" aria-hidden="true"><use href="#i-gift"/></svg></span>
+        <p><b>Invitá a tus amigas.</b> Por cada una que se registra con tu enlace, tenés un mes de Premium gratis.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Preguntas ============ -->
+  <section class="seccion" id="preguntas">
+    <div class="contenedor preguntas-zona revelar">
+      <div>
+        <div class="encabezado-seccion">
+          <p class="sobretitulo">Preguntas</p>
+          <h2>Lo que nos suelen preguntar</h2>
+        </div>
+        <div class="otra-duda">
+          <b>¿Te quedó otra duda?</b>
+          <p>Dejanos tu mail abajo y te escribimos nosotras, no un robot.</p>
+          <a href="#lista">Escribinos<svg class="icono" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </div>
+      <div class="preguntas">
+        <div class="pregunta" style="--q:0"><button type="button" aria-expanded="false" aria-controls="respuesta-0"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-circle-dollar-sign"/></svg></span>¿SOU es gratis?<span class="mas" aria-hidden="true"></span></button><div class="respuesta" id="respuesta-0" role="region"><div><p>Sí. La versión gratuita incluye escaneo ilimitado, el análisis de compatibilidad con sus alertas, el orden de mañana y de noche y la ficha básica de ingredientes. Premium suma el historial de tu rutina, la búsqueda por ingrediente, una guía nueva cada mes y el aviso cuando un producto cambia su fórmula, sin publicidad.</p></div></div></div><div class="pregunta" style="--q:1"><button type="button" aria-expanded="false" aria-controls="respuesta-1"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-stethoscope"/></svg></span>¿Reemplaza a la dermatóloga?<span class="mas" aria-hidden="true"></span></button><div class="respuesta" id="respuesta-1" role="region"><div><p>No. SOU te ordena la rutina y te explica por qué dos productos combinan o no, con reglas validadas por profesionales. Si tenés una reacción o una condición de la piel, consultá a una dermatóloga.</p></div></div></div><div class="pregunta" style="--q:2"><button type="button" aria-expanded="false" aria-controls="respuesta-2"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-search"/></svg></span>¿Qué pasa si mi producto no está?<span class="mas" aria-hidden="true"></span></button><div class="respuesta" id="respuesta-2" role="region"><div><p>Mandás una foto de la lista de ingredientes desde la app, entra en la cola de carga y te avisamos cuando esté. Mientras tanto, SOU no da un resultado categórico sobre ese producto.</p></div></div></div><div class="pregunta" style="--q:3"><button type="button" aria-expanded="false" aria-controls="respuesta-3"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-ban"/></svg></span>¿Las marcas pagan para aparecer?<span class="mas" aria-hidden="true"></span></button><div class="respuesta" id="respuesta-3" role="region"><div><p>No. La app no tiene productos patrocinados. Los banners de la versión gratuita son solo de farmacias y puntos de venta, nunca de marcas de skincare, y no cambian ningún resultado.</p></div></div></div><div class="pregunta" style="--q:4"><button type="button" aria-expanded="false" aria-controls="respuesta-4"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-lock"/></svg></span>¿Qué hacen con mis datos?<span class="mas" aria-hidden="true"></span></button><div class="respuesta" id="respuesta-4" role="region"><div><p>Tus datos personales no se venden. Con estadísticas anónimas y agregadas, como cuántas personas buscan un activo, armamos informes de tendencias para laboratorios. Todo según la Ley 25.326 de Protección de Datos Personales.</p></div></div></div><div class="pregunta" style="--q:5"><button type="button" aria-expanded="false" aria-controls="respuesta-5"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-wallet"/></svg></span>¿Cómo se paga Premium?<span class="mas" aria-hidden="true"></span></button><div class="respuesta" id="respuesta-5" role="region"><div><p>En pesos, con débito automático de Mercado Pago: el equivalente a USD 1,76 por mes (unos $2.746 al tipo de cambio de referencia) en el lanzamiento y USD 1,99 (unos $3.104) desde 2028, con un ajuste cada tres meses. Lo cancelás cuando quieras.</p></div></div></div><div class="pregunta" style="--q:6"><button type="button" aria-expanded="false" aria-controls="respuesta-6"><span class="chip"><svg class="icono" aria-hidden="true"><use href="#i-calendar-days"/></svg></span>¿Cuándo sale?<span class="mas" aria-hidden="true"></span></button><div class="respuesta" id="respuesta-6" role="region"><div><p>El lanzamiento está previsto para junio de 2027, en Google Play y App Store. Premium llega en julio de 2027.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Lista de espera ============ -->
+  <section class="seccion noche cierre" id="lista">
+    <span class="resplandor" style="width:520px;height:520px;right:2%;top:-10%;background:#a8473f"></span>
+    <div class="burbujas" aria-hidden="true"><i style="left:8%;--t:10px;--d:13s;--r:-2s"></i><i style="left:16%;--t:6px;--d:10s;--r:-6s"></i><i style="left:27%;--t:14px;--d:16s;--r:-9s"></i><i style="left:38%;--t:7px;--d:11s;--r:-1s"></i><i style="left:49%;--t:11px;--d:14s;--r:-4s"></i><i style="left:57%;--t:5px;--d:9s;--r:-7s"></i><i style="left:64%;--t:16px;--d:18s;--r:-12s"></i><i style="left:71%;--t:8px;--d:12s;--r:-3s"></i><i style="left:79%;--t:12px;--d:15s;--r:-8s"></i><i style="left:86%;--t:6px;--d:10s;--r:-5s"></i><i style="left:93%;--t:9px;--d:13s;--r:-10s"></i><i style="left:33%;--t:5px;--d:8s;--r:-11s"></i></div>
+    <div class="contenedor cierre-zona revelar">
+      <div>
+        <p class="sobretitulo">Lanzamiento: junio de 2027</p>
+        <h2>Sé de las primeras en probarla</h2>
+        <p class="bajada">SOU sale en Google Play y App Store. Dejanos tu mail y te avisamos el día que esté.</p>
+        <ol class="pasos-cierre">
+          <li style="--p:0"><span class="numero-paso">1</span><div><b>Dejás tu mail</b><span>Sin spam: un aviso cuando salga.</span></div></li>
+          <li style="--p:1"><span class="numero-paso">2</span><div><b>Cargás tu rutina</b><span>Escaneás tus productos en un par de minutos.</span></div></li>
+          <li style="--p:2"><span class="numero-paso">3</span><div><b>Invitás a tus amigas</b><span>Y sumás meses de Premium gratis.</span></div></li>
+        </ol>
+        <div data-formulario>
+          <form class="aviso-form" data-aviso>
+            <label class="oculto" for="mail-lista">Tu mail</label>
+            <input id="mail-lista" type="email" required placeholder="Tu mail" autocomplete="email">
+            <button class="boton boton-claro" type="submit">Avisame<svg class="icono" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          </form>
+          <p class="gracias"><svg class="icono" aria-hidden="true"><use href="#i-circle-check"/></svg>¡Listo! Te avisamos cuando SOU esté en las tiendas.</p>
+          <p class="aclaracion-form">Página de demostración del proyecto: el formulario no envía datos.</p>
+        </div>
+      </div>
+      <div class="chat-amigas" aria-hidden="true">
+        <div class="tel" style="--w:320">
+          <div class="tel-marco"><div class="tel-pantalla chat-pantalla">
+            <div class="tel-estado claro"><span>18:05</span><i class="isla"></i><span class="senales"><i></i><i></i><i></i><i></i><b></b></span></div>
+            <div class="cabecera-chat"><span class="volver">‹</span><span class="avatar">C</span><div><b>Cami</b><small>en línea</small></div></div>
+            <div class="cuerpo-chat">
+              <span class="fecha-chat">Hoy</span>
+              <p class="burbuja ella c1">¿Puedo usar la vitamina C con la niacinamida? Vi un TikTok que decía que no 😩<small>18:02</small></p>
+              <p class="burbuja yo c2">Lo escaneé en SOU: son compatibles ✨ Dice que ese choque es un mito<small>18:03 <i class="tilde">✓✓</i></small></p>
+              <span class="tipeando"><i></i><i></i><i></i></span>
+              <div class="burbuja yo tarjeta-chat c3"><span class="estado ok"><svg class="icono" aria-hidden="true"><use href="#i-circle-check"/></svg>Compatible</span><b>Vitamina C + niacinamida</b><small>Mirá lo que me dijo la app · 18:04 <i class="tilde">✓✓</i></small></div>
+              <p class="burbuja yo c4">Bajatela con mi enlace 💕<small>18:04 <i class="tilde">✓✓</i></small></p>
+              <p class="burbuja ella c5">¡Ya me la bajo! Y le paso la mía 😂<small>18:05</small></p>
+            </div>
+            <div class="pie-chat"><span>Mensaje</span><i><svg class="icono" aria-hidden="true"><use href="#i-arrow-right"/></svg></i></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <div>
+      <a class="marca" href="index.html"><img src="img/logo.png" alt="">SOU</a>
+      <p class="lema">Combiná sin dudas.</p>
+    </div>
+    <div>
+      <h4>El sitio</h4>
+      <ul>
+        <li><a href="index.html">Para ti</a></li>
+        <li><a href="index.html#probala">Tu rutina</a></li>
+        <li><a href="index.html#planes">Planes</a></li>
+        <li><a href="laboratorios.html">Para laboratorios</a></li>
+      </ul>
+    </div>
+    <div class="creditos">
+      <span>© 2026 SOU Skincare App · Argentina. La app todavía no está publicada: las pantallas, los productos y los datos de los informes son de ejemplo.</span>
+      <span>Íconos: Lucide (ISC) · Tipografía: DM Sans (OFL)</span>
+    </div>
+  </div>
+</footer>
+<script src="js/sou.js?v=10bcc746"></script>
+<script src="js/demo.js?v=7dfe9a8b"></script>
+</body>
+</html>
